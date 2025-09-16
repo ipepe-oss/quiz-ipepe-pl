@@ -115,7 +115,7 @@
     },
     {
       "id": 10,
-      "text": "Which of the following are correct to specify Windows-1252 as the encoding of the source code? (Choose all that apply.)",
+      "text": "Which of the following are correct to specify Windows-1252 as the encoding of the source code? (Choose two.)",
       "number_of_correct_answers": 2,
       "explanation": "The encoding magic comment must appear as the first line of the file, unless a UNIX shebang line is present (in that case, the encoding line would be placed on the second line). Both coding: ... and encoding: ... may be used to set the source file's encoding, and they work identically. Setting the encoding for a source file affects only the contents of that file. If no encoding comment is present in a file, the default encoding is set to UTF-8.",
       "answers": [
