@@ -426,13 +426,18 @@ function QuizViewModel() {
             .replace(/\\'/g, "'")
             .replace(/\\\\/g, '\\');
 
-        // Convert line breaks to HTML breaks for questions
-        decoded = decoded.replace(/\n/g, '<br>');
+        // Process code blocks first to preserve indentation
+        var processed = decoded.replace(/```([^`]+)```/g, function(match, code) {
+            // Preserve whitespace and line breaks in code blocks
+            var preservedCode = code.replace(/\n/g, '<br>').replace(/  /g, '&nbsp;&nbsp;');
+            return '<div class="code-block">' + preservedCode.trim() + '</div>';
+        });
 
-        // Process code blocks
-        return decoded.replace(/```([^`]+)```/g, function(match, code) {
-            return '<div class="code-block">' + code.trim() + '</div>';
-        }).replace(/`([^`]+)`/g, '<code class="bg-gray-100 text-gray-800 px-1 py-0.5 rounded text-sm font-mono">$1</code>');
+        // Convert remaining line breaks to HTML breaks for questions
+        processed = processed.replace(/\n/g, '<br>');
+
+        // Process inline code
+        return processed.replace(/`([^`]+)`/g, '<code class="bg-gray-100 text-gray-800 px-1 py-0.5 rounded text-sm font-mono">$1</code>');
     };
 
     self.formatExplanation = function(text) {
@@ -446,13 +451,18 @@ function QuizViewModel() {
             .replace(/\\'/g, "'")
             .replace(/\\\\/g, '\\');
 
-        // Convert line breaks to HTML breaks
-        decoded = decoded.replace(/\n/g, '<br>');
+        // Process code blocks first to preserve indentation
+        var processed = decoded.replace(/```([^`]+)```/g, function(match, code) {
+            // Preserve whitespace and line breaks in code blocks
+            var preservedCode = code.replace(/\n/g, '<br>').replace(/  /g, '&nbsp;&nbsp;');
+            return '<div class="code-block">' + preservedCode.trim() + '</div>';
+        });
 
-        // Process code blocks
-        return decoded.replace(/```([^`]+)```/g, function(match, code) {
-            return '<div class="code-block">' + code.trim() + '</div>';
-        }).replace(/`([^`]+)`/g, '<code class="bg-gray-100 text-gray-800 px-1 py-0.5 rounded text-sm font-mono">$1</code>');
+        // Convert remaining line breaks to HTML breaks
+        processed = processed.replace(/\n/g, '<br>');
+
+        // Process inline code
+        return processed.replace(/`([^`]+)`/g, '<code class="bg-gray-100 text-gray-800 px-1 py-0.5 rounded text-sm font-mono">$1</code>');
     };
 
     self.toggleAnswer = function(index) {
