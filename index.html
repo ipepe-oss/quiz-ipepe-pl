@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruby Certification Quiz</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <header class="bg-gradient-to-r from-red-600 to-red-800 text-white py-8 px-4 shadow-lg">
+        <div class="container mx-auto max-w-4xl">
+            <h1 class="text-3xl font-bold mb-2">Ruby Certification Quiz</h1>
+            <p class="text-red-100">Test your knowledge with official Ruby Association Certified Ruby Programmer sample questions</p>
+        </div>
+    </header>
+
+    <main id="quiz-app" class="container mx-auto max-w-4xl p-4 pb-24">
+        <!-- Quiz selection -->
+        <div data-bind="if: !loading() && !error()">
+            <div class="bg-white rounded-lg shadow-md p-8 text-center">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Select a Quiz</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="quiz-card border-2 border-gray-200 rounded-lg p-6 hover:border-red-400 cursor-pointer transition-colors duration-200"
+                         data-bind="foreach: availableQuizzes">
+                        <div class="text-left" data-bind="click: function() { window.location.href = 'quiz.html?quizId=' + id; }">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2" data-bind="text: title"></h3>
+                            <p class="text-sm text-gray-600 mb-4" data-bind="text: description"></p>
+                            <div class="flex justify-between text-xs text-gray-500">
+                                <span><strong data-bind="text: timeLimit"></strong> minutes</span>
+                                <span>Passing: <strong data-bind="text: passingScore"></strong>%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View All Attempts Button -->
+                <div class="mt-8">
+                    <button onclick="window.location.href='attempts.html'"
+                            class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                        📊 View All Attempts
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading state -->
+        <div data-bind="if: loading">
+            <div class="bg-white rounded-lg shadow-md p-8 text-center">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-red-600 mb-4"></div>
+                <p class="text-lg text-gray-700">Loading quizzes...</p>
+            </div>
+        </div>
+
+        <!-- Error state -->
+        <div data-bind="if: error">
+            <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                <div class="flex items-center">
+                    <svg class="w-6 h-6 text-red-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <strong class="text-red-800">Error:</strong>
+                    <span class="text-red-700 ml-1" data-bind="text: error"></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-6 px-4 mt-12">
+        <div class="container mx-auto max-w-4xl text-center">
+            <p class="text-gray-300">
+                Created with 💻 Knockout.js + Tailwind CSS |
+                <span class="text-red-400">Questions from Ruby Association Certified Ruby Programmer Silver sample exam</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.0/knockout-min.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>

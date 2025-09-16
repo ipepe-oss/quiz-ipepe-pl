@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Ruby Certification Quiz</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <header class="bg-gradient-to-r from-red-600 to-red-800 text-white py-8 px-4 shadow-lg">
+        <div class="container mx-auto max-w-4xl">
+            <h1 class="text-3xl font-bold mb-2" data-bind="text: selectedQuiz() ? selectedQuiz().title : 'Ruby Certification Quiz'"></h1>
+            <p class="text-red-100" data-bind="text: selectedQuiz() ? selectedQuiz().description : 'Test your knowledge'"></p>
+        </div>
+    </header>
+
+    <main id="quiz-app" class="container mx-auto max-w-4xl p-4 pb-24">
+        <!-- Quiz loading or selection -->
+        <div data-bind="if: !selectedQuiz()">
+            <div class="bg-white rounded-lg shadow-md p-8 text-center">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-red-600 mb-4"></div>
+                <p class="text-lg text-gray-700">Loading quiz...</p>
+            </div>
+        </div>
+
+        <!-- Quiz content -->
+        <div data-bind="if: selectedQuiz()">
+            <!-- Back buttons -->
+            <div class="mb-6">
+                <a href="index.html" class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 inline-block mr-2">
+                    ← Back to Quizzes
+                </a>
+                <a href="attempts.html" class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 inline-block">
+                    ← View Attempts
+                </a>
+            </div>
+
+            <!-- Loading state -->
+            <div data-bind="if: loading">
+                <div class="bg-white rounded-lg shadow-md p-8 text-center">
+                    <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-red-600 mb-4"></div>
+                    <p class="text-lg text-gray-700">Loading quiz questions...</p>
+                </div>
+            </div>
+
+            <!-- Error state -->
+            <div data-bind="if: error">
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-red-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <strong class="text-red-800">Error:</strong>
+                        <span class="text-red-700 ml-1" data-bind="text: error"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz content template -->
+            <div data-bind="if: !loading() && !error()">
+                <div data-bind="template: { name: 'quiz-content-template' }"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-6 px-4 mt-12">
+        <div class="container mx-auto max-w-4xl text-center">
+            <p class="text-gray-300">
+                Created with 💻 Knockout.js + Tailwind CSS |
+                <span class="text-red-400">Questions from Ruby Association Certified Ruby Programmer Silver sample exam</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Templates -->
+    <script type="text/html" id="quiz-content-template">
+        <!-- Timer and progress info -->
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+            <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center space-x-4">
+                    <span class="text-blue-800 font-medium">
+                        Question <span class="font-bold" data-bind="text: currentQuestionIndex() + 1"></span> of
+                        <span class="font-bold" data-bind="text: questions().length"></span>
+                        <span class="text-sm text-blue-600">(Q<span data-bind="text: currentQuestion() ? currentQuestion().originalId : currentQuestionIndex() + 1"></span>)</span>
+                    </span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-blue-800 font-medium">
+                        Score: <span class="font-bold" data-bind="text: score"></span> /
+                        <span class="font-bold" data-bind="text: questions().length"></span>
+                    </span>
+                    <div class="text-blue-800 font-medium">
+                        <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span data-bind="text: timeRemaining"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="text-sm text-blue-700" data-bind="if: currentQuestion()">
+                Select <strong data-bind="text: currentQuestion().number_of_correct_answers"></strong>
+                <span data-bind="text: currentQuestion().number_of_correct_answers === 1 ? 'answer' : 'answers'"></span>
+                (<span data-bind="text: selectedAnswers().length"></span> selected)
+                <span class="text-xs text-blue-500 ml-2">🔀 Questions & answers randomized</span>
+            </div>
+        </div>
+
+        <!-- Current question -->
+        <div class="bg-white rounded-lg shadow-md border border-gray-200 p-6 mb-6 question-container" data-bind="if: currentQuestion() && !quizComplete()">
+            <div class="flex justify-between items-center mb-4">
+                <span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold" data-bind="text: 'Q' + (currentQuestion() ? currentQuestion().originalId : currentQuestionIndex() + 1)"></span>
+                <button data-bind="click: submitAnswer, enable: canSubmit(), visible: !showResults()"
+                        class="bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                    Submit Answer
+                </button>
+            </div>
+
+            <div class="text-gray-800 font-medium mb-6 leading-relaxed question-text space-y-3" data-bind="html: formattedQuestionText"></div>
+
+            <!-- Answer options -->
+            <div class="space-y-3" data-bind="foreach: currentQuestion().answers">
+                <div class="answer-option border-2 rounded-lg p-4 cursor-pointer"
+                     data-bind="css: {
+                         'border-blue-500 bg-blue-50': $parent.isAnswerSelected($index()) && !$parent.showResults(),
+                         'border-green-500 bg-green-50': $parent.showResults() && correct,
+                         'border-red-500 bg-red-50': $parent.showResults() && $parent.isAnswerSelected($index()) && !correct,
+                         'border-gray-200 hover:border-gray-300 hover:bg-gray-50': !$parent.isAnswerSelected($index()) && !$parent.showResults()
+                     }, click: $parent.toggleAnswer.bind($parent, $index())">
+                    <div class="flex items-start">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-sm font-medium mr-3"
+                              data-bind="
+                                  css: {
+                                      'bg-blue-600 text-white': $parent.isAnswerSelected($index()) && !$parent.showResults(),
+                                      'bg-green-600 text-white': $parent.showResults() && correct,
+                                      'bg-red-600 text-white': $parent.showResults() && $parent.isAnswerSelected($index()) && !correct,
+                                      'bg-gray-200 text-gray-700': !$parent.isAnswerSelected($index()) && !$parent.showResults()
+                                  },
+                                  text: String.fromCharCode(65 + $index())"></span>
+                        <span class="flex-1 text-gray-800" data-bind="html: formattedText"></span>
+                        <span data-bind="if: $parent.showResults() && correct" class="ml-2">
+                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </span>
+                        <span data-bind="if: $parent.showResults() && $parent.isAnswerSelected($index()) && !correct" class="ml-2">
+                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explanation Section -->
+            <div class="mt-6 p-6 bg-blue-50 border border-blue-200 rounded-lg conditional-section" data-bind="if: showResults(), css: {'active': showResults()}">
+                <h3 class="text-lg font-semibold text-blue-800 mb-4 flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Explanation
+                </h3>
+
+                <!-- Question-level explanation -->
+                <div class="mb-4" data-bind="if: currentQuestion() && currentQuestion().explanation">
+                    <div class="text-blue-700 leading-relaxed space-y-3" data-bind="html: formatExplanation(currentQuestion().explanation)"></div>
+                </div>
+
+                <!-- User performance indicator -->
+                <div class="mt-4 pt-4 border-t border-blue-200">
+                    <div class="flex items-center">
+                        <span data-bind="css: {
+                            'text-green-600': userLastAnswerCorrect(),
+                            'text-red-600': !userLastAnswerCorrect()
+                        }" class="font-medium">
+                            <span data-bind="if: userLastAnswerCorrect()">✓</span>
+                            <span data-bind="if: !userLastAnswerCorrect()">✗</span>
+                            You <span data-bind="text: userLastAnswerCorrect() ? 'answered correctly' : 'answered incorrectly'"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+          </div>
+
+        <!-- Review Mode -->
+        <div class="bg-white rounded-lg shadow-md border border-gray-200 p-6 mb-6 conditional-section" data-bind="if: reviewMode(), css: {'active': reviewMode()}">
+            <h3 class="text-xl font-bold mb-4 text-gray-800">Review Your Answers</h3>
+            <div class="space-y-4" data-bind="foreach: questions">
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-gray-800" data-bind="text: 'Q' + originalId + ': ' + text.substring(0, 100) + '...'"></h4>
+                        <span data-bind="css: {
+                            'text-green-600': $parent.userAnswers()[originalId - 1] && $parent.userAnswers()[originalId - 1].correct,
+                            'text-red-600': $parent.userAnswers()[originalId - 1] && !$parent.userAnswers()[originalId - 1].correct
+                        }">
+                            <span data-bind="if: $parent.userAnswers()[originalId - 1] && $parent.userAnswers()[originalId - 1].correct">✓</span>
+                            <span data-bind="if: $parent.userAnswers()[originalId - 1] && !$parent.userAnswers()[originalId - 1].correct">✗</span>
+                        </span>
+                    </div>
+                    <div class="text-sm text-gray-600" data-bind="if: $parent.showCorrectAnswers()">
+                        <strong>Correct answers:</strong>
+                        <span data-bind="foreach: answers">
+                            <span data-bind="if: correct, text: String.fromCharCode(65 + $index()) + ' '"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz results -->
+        <div class="rounded-lg p-8 text-center conditional-section" data-bind="css: {
+            'bg-green-50 border-2 border-green-200': scorePercentage() >= passingScore(),
+            'bg-red-50 border-2 border-red-200': scorePercentage() < passingScore(),
+            'active': quizComplete()
+        }, if: quizComplete()">
+            <div class="mb-6">
+                <div class="text-6xl mb-4" data-bind="text: scorePercentage() >= passingScore() ? '🎉' : '📚'"></div>
+                <h2 class="text-2xl font-bold mb-2" data-bind="css: {
+                    'text-green-800': scorePercentage() >= passingScore(),
+                    'text-red-800': scorePercentage() < passingScore()
+                }, text: scorePercentage() >= passingScore() ? 'Congratulations!' : 'Keep Learning!'"></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <div class="text-2xl font-bold" data-bind="css: {
+                        'text-green-600': scorePercentage() >= passingScore(),
+                        'text-red-600': scorePercentage() < passingScore()
+                    }, text: score"></div>
+                    <div class="text-sm text-gray-600">Correct</div>
+                </div>
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <div class="text-2xl font-bold" data-bind="css: {
+                        'text-green-600': scorePercentage() >= passingScore(),
+                        'text-red-600': scorePercentage() < passingScore()
+                    }, text: questions().length"></div>
+                    <div class="text-sm text-gray-600">Total</div>
+                </div>
+                <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <div class="text-2xl font-bold" data-bind="css: {
+                        'text-green-600': scorePercentage() >= passingScore(),
+                        'text-red-600': scorePercentage() < passingScore()
+                    }, text: scorePercentage() + '%'"></div>
+                    <div class="text-sm text-gray-600">Percentage</div>
+                </div>
+            </div>
+
+            <p class="text-lg mb-6" data-bind="css: {
+                'text-green-700': scorePercentage() >= passingScore(),
+                'text-red-700': scorePercentage() < passingScore()
+            }">
+                <span data-bind="if: scorePercentage() >= passingScore()">🎯 You passed! Ready for the real Ruby certification exam.</span>
+                <span data-bind="if: scorePercentage() < passingScore()">📖 Keep practicing and try again to improve your score!</span>
+            </p>
+
+            <div class="text-sm text-gray-600 mb-4">
+                Time used: <span data-bind="text: timeUsed"></span>
+            </div>
+        </div>
+
+        <!-- Navigation buttons (shown after submitting answer) -->
+        <div class="flex justify-between items-center mt-6 pt-6 border-t border-gray-200 conditional-section" data-bind="if: showResults() && !quizComplete(), css: {'active': showResults() && !quizComplete()}">
+            <button data-bind="click: previousQuestion, disable: currentQuestionIndex() === 0"
+                    class="bg-gray-600 hover:bg-gray-700 disabled:bg-gray-400 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                ← Previous
+            </button>
+            <button data-bind="click: nextQuestion, disable: currentQuestionIndex() === questions().length - 1"
+                    class="bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                Next →
+            </button>
+        </div>
+
+        <!-- Sticky button container -->
+        <div class="sticky-button-container">
+            <!-- Quiz in progress buttons -->
+            <div class="flex justify-center space-x-4" data-bind="if: !quizComplete() && !showResults()">
+              </div>
+
+            <!-- Quiz complete buttons -->
+            <div class="flex flex-wrap justify-center gap-4" data-bind="if: quizComplete()">
+                <button data-bind="click: toggleReviewMode"
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                    📋 Review Answers
+                </button>
+                <button data-bind="click: toggleShowCorrectAnswers"
+                        class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                    ✓ Show Correct Answers
+                </button>
+                <button data-bind="click: toggleExplanations"
+                        class="bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                    📖 Show Explanations
+                </button>
+                <button data-bind="click: retakeQuiz"
+                        class="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                    🔄 Retake Test
+                </button>
+                <a href="index.html" class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                    📚 Choose Different Quiz
+                </a>
+                <a href="attempts.html" class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                    📊 View Attempts
+                </a>
+            </div>
+        </div>
+    </script>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.0/knockout-min.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>

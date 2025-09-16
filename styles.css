@@ -1,0 +1,250 @@
+/* Quiz App Styles */
+
+/* Code block styling */
+.code-block {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    font-family: 'Courier New', monospace;
+    overflow-x: auto;
+    color: #e2e8f0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.code-block code {
+    background: none;
+    padding: 0;
+    color: inherit;
+    font-family: inherit;
+}
+
+/* Preserve line breaks in question text and explanations */
+.question-text, .explanation-text {
+    white-space: pre-line;
+}
+
+.question-text code, .explanation-text code {
+    white-space: pre;
+}
+
+/* Better explanation formatting */
+.explanation-text p {
+    margin-bottom: 1rem;
+}
+
+.explanation-text p:last-child {
+    margin-bottom: 0;
+}
+
+.explanation-text .code-block {
+    margin: 1rem 0;
+}
+
+.explanation-text code {
+    background: rgba(59, 130, 246, 0.1);
+    color: #1e40af;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+}
+
+/* Space between paragraphs in explanations */
+.space-y-3 > * + * {
+    margin-top: 1rem;
+}
+
+/* Answer option styling */
+.answer-option {
+    transition: all 0.2s ease;
+}
+
+.answer-option:hover {
+    transform: translateY(-1px);
+}
+
+/* Custom animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.question-container {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Sticky button container */
+.sticky-button-container {
+    position: sticky;
+    bottom: 0;
+    background: inherit;
+    border-top: 1px solid #e5e7eb;
+    padding: 1rem;
+    margin: 0 -1rem;
+    z-index: 10;
+}
+
+/* Quiz card styling for index page */
+.quiz-card {
+    transition: all 0.3s ease;
+}
+
+.quiz-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Attempts page specific styling */
+.attempt-card {
+    transition: all 0.3s ease;
+    position: relative;
+    border-left: 4px solid transparent;
+    border-radius: 0.5rem;
+    width: 100%;
+}
+
+.attempt-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.attempt-card.border-green-400 {
+    border-left-color: #22c55e;
+}
+
+.attempt-card.border-red-200 {
+    border-left-color: #f87171;
+}
+
+.attempt-card.border-green-400:hover {
+    border-left-color: #16a34a;
+}
+
+.attempt-card.border-red-200:hover {
+    border-left-color: #ef4444;
+}
+
+/* Statistics cards */
+.stat-card {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #8b5cf6);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.stat-card:hover::before {
+    opacity: 1;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card .text-4xl {
+    background: linear-gradient(135deg, #1f2937 0%, #6b7280 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-card:nth-child(1) .text-4xl {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-card:nth-child(2) .text-4xl {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-card:nth-child(3) .text-4xl {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Responsive navigation buttons */
+.nav-button {
+    transition: all 0.2s ease;
+}
+
+.nav-button:hover {
+    transform: translateY(-1px);
+}
+
+/* Loading animation */
+.loading-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Page transitions */
+.page-transition {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Hide conditional elements that shouldn't take up space */
+.conditional-section {
+    display: none;
+}
+
+.conditional-section.active {
+    display: block;
+}
+
+.conditional-section.flex.active {
+    display: flex;
+}
+
+/* Responsive grid adjustments */
+@media (max-width: 768px) {
+    .quiz-card {
+        margin-bottom: 1rem;
+    }
+
+    .attempt-card {
+        margin-bottom: 0.75rem;
+        min-width: auto;
+        max-width: none;
+    }
+
+    .sticky-button-container {
+        margin: 0 -0.5rem;
+        padding: 0.75rem 0.5rem;
+    }
+}

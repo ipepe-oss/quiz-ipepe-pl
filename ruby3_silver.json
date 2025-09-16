@@ -1,0 +1,620 @@
+{
+  "title": "Ruby Association Certified Ruby Programmer Silver version 3",
+  "description": "Sample questions for the Ruby Association Certified Ruby Programmer Silver examination",
+  "passingScore": 75,
+  "timeLimit": 90,
+  "questions": [
+    {
+      "id": 1,
+      "text": "Which of the following have true values in Ruby? (Choose two.)",
+      "number_of_correct_answers": 2,
+      "explanation": "In Ruby, all objects have a logical value for use in conditional statements. The objects `false` and `nil` are treated as logically false, while all other objects (including empty strings, zero, arrays, etc.) are treated as logically true.",
+      "answers": [
+        { "text": "\"\" (empty string)", "correct": true, "explanation": "Empty strings are truthy in Ruby - only `false` and `nil` are falsy." },
+        { "text": "0", "correct": true, "explanation": "The integer 0 is truthy in Ruby - only `false` and `nil` are falsy." },
+        { "text": "false", "correct": false, "explanation": "`false` is one of only two falsy values in Ruby." },
+        { "text": "nil", "correct": false, "explanation": "`nil` is one of only two falsy values in Ruby." }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "Which of the following are reserved words in Ruby? (Choose two.)",
+      "number_of_correct_answers": 2,
+      "explanation": "Ruby has a set of reserved words that cannot be used as variable names, method names, or constants. These include keywords like `class`, `def`, `if`, `else`, `end`, as well as the boolean values `true`, `false`, and `nil`.",
+      "answers": [
+        { "text": "each", "correct": false, "explanation": "`each` is a method name, not a reserved word in Ruby." },
+        { "text": "rand", "correct": false, "explanation": "`rand` is a method from the Kernel module, not a reserved word." },
+        { "text": "class", "correct": true, "explanation": "`class` is a reserved word used to define classes in Ruby." },
+        { "text": "send", "correct": false, "explanation": "`send` is a method that can be called on any object, not a reserved word." },
+        { "text": "true", "correct": true, "explanation": "`true` is a reserved word representing the boolean true value." }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "Which variable name is valid in Ruby? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "Ruby variable names must begin with a lowercase letter or underscore, and may contain only letters, numbers, and underscore characters. Variable names must not conflict with reserved words, but names that contain reserved words are acceptable if they're not ambiguous.",
+      "answers": [
+        { "text": "3y", "correct": false, "explanation": "Variable names cannot begin with a number in Ruby." },
+        { "text": "false", "correct": false, "explanation": "`false` is a reserved word and cannot be used as a variable name." },
+        { "text": "_9class", "correct": true, "explanation": "Variable names can begin with an underscore and contain reserved words as long as they're not ambiguous." },
+        { "text": "xyz$", "correct": false, "explanation": "Variable names cannot contain special characters like `$` - only letters, numbers, and underscores are allowed." }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "Which of the following can be inserted into `__(1)__` in order to generate the output below? (Choose two.)\n\n$code = \"CODE\"\n__(1)__\n\n[Output]\ni like writing CODE",
+      "number_of_correct_answers": 2,
+      "explanation": "String interpolation in Ruby only works with double-quoted strings. Single-quoted strings are treated literally. Ruby provides two forms of interpolation: `#{expression}` for general expressions and shortcuts like `#$var` for global variables.",
+      "answers": [
+        { "text": "puts \"i like writing #{$code}\"", "correct": true, "explanation": "Double-quoted strings support interpolation with `#{}` syntax for global variables." },
+        { "text": "puts \"i like writing #$code\"", "correct": true, "explanation": "Double-quoted strings support the shortcut `#$var` syntax for global variables." },
+        { "text": "puts 'i like writing #{$code}'", "correct": false, "explanation": "Single-quoted strings don't support interpolation - the text is taken literally." },
+        { "text": "puts 'i like writing #$code'", "correct": false, "explanation": "Single-quoted strings don't support interpolation - the text is taken literally." }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "Given the following:\n\nnum = 025\nputs num\n\nWhich is the correct output? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "A leading zero in an integer literal indicates octal (base 8) format in Ruby. The octal number 025 equals 2×8¹ + 5×8⁰ = 16 + 5 = 21 in decimal. Ruby always displays numeric values in base 10 by default.",
+      "answers": [
+        { "text": "nil", "correct": false, "explanation": "025 is a valid octal number literal, not nil." },
+        { "text": "025", "correct": false, "explanation": "Ruby displays numbers in decimal (base 10) format, not the original literal format." },
+        { "text": "21", "correct": true, "explanation": "025 in octal equals 21 in decimal (2×8 + 5 = 21)." },
+        { "text": "25", "correct": false, "explanation": "This would be correct if it were decimal, but the leading zero makes it octal." }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "Given the following:\n\nx = \"Hello\"\ny = x.empty? ? 1 : 2\np y\n\nWhich is the correct output? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "The ternary operator (cond ? expr1 : expr2) is a compact form of if/else which returns expr1 if cond is true, otherwise returns expr2. It is most suitable for short statements that easily fit on a single line.",
+      "answers": [
+        { "text": "1", "correct": false, "explanation": "This would be correct if the string were empty, but 'Hello' is not empty." },
+        { "text": "2", "correct": true, "explanation": "Since 'Hello' is not empty, the expression evaluates to the else branch (2)." },
+        { "text": "\"Hello\"", "correct": false, "explanation": "The ternary operator returns the numeric values 1 or 2, not the original string." },
+        { "text": "true", "correct": false, "explanation": "The ternary operator returns the result of the chosen branch, not a boolean." }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "Given the following:\n\namount = 120\n\nsize = case amount\n  when 1..120; \"S\"\n  when 120..170; \"M\"\n  when 170..200; \"L\"\n  else \"XL\"\nend\n\np size\n\nWhich is the correct output? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "Ruby case statements will select the first branch to match its when condition. Because Ruby's two-dot range literal is an inclusive range, the end value is included as part of the range. So although both 1..120 and 120..170 include 120, the when 1..120 branch is matched because it appears first in the case statement.",
+      "answers": [
+        { "text": "\"S\"", "correct": true, "explanation": "The first matching branch is 1..120, which includes 120." },
+        { "text": "\"M\"", "correct": false, "explanation": "Although 120 is within the 120..170 range, the case statement already matched the first branch." },
+        { "text": "\"L\"", "correct": false, "explanation": "120 is not within the 170..200 range." },
+        { "text": "\"XL\"", "correct": false, "explanation": "The else branch is only executed when no when conditions match." }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "Given the following:\n\nitem = \"apple\"\n\n[\"banana\", \"carrot\", \"daikon\"].each do |item|\n  puts item\nend\n\nputs item\n\nWhich is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "Although local variables from the surrounding scope are accessible within blocks, block parameters themselves are always block-local variables. This means that when a block parameter has the same name as a local variable from the surrounding scope, within the block any references will refer to the block-local variable. This prevents accidental modification of variables from the outside scope due to naming collisions.",
+      "answers": [
+        { "text": "A syntax error occurs", "correct": false, "explanation": "This is valid Ruby syntax; variable shadowing is allowed but not recommended." },
+        { "text": "An exception is raised", "correct": false, "explanation": "No runtime error occurs; this is valid Ruby code that executes successfully." },
+        { "text": "banana\ncarrot\ndaikon\ndaikon", "correct": false, "explanation": "The final puts item references the original variable, not the block parameter." },
+        { "text": "banana\ncarrot\ndaikon\napple", "correct": true, "explanation": "The block parameter shadows the outer variable within the block, but after the block, the original variable value is restored." }
+      ]
+    },
+    {
+      "id": 9,
+      "text": "Given the following:\n\nx = 0\n\n4.times do |i|\n  x += i\nend\n\np x\n\nWhich is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "The Integer#times method yields values starting at zero, up to one less than the specified integer. So 4.times yields i = 0, 1, 2, 3. The sum is 0 + 1 + 2 + 3 = 6. Although block variables with the same name as local variables from the surrounding scope are shadowed (see Q8), other local variables are accessible and can be modified. This is because Ruby blocks are closures.",
+      "answers": [
+        { "text": "0", "correct": false, "explanation": "This would be the result if no iterations occurred, but 4.times runs 4 times." },
+        { "text": "4", "correct": false, "explanation": "This would be the result if we just counted the iterations, but we're summing the values." },
+        { "text": "6", "correct": true, "explanation": "4.times yields 0, 1, 2, 3. The sum is 0 + 1 + 2 + 3 = 6." },
+        { "text": "A syntax error occurs", "correct": false, "explanation": "This is valid Ruby syntax that executes without error." }
+      ]
+    },
+    {
+      "id": 10,
+      "text": "Which of the following are correct to specify Windows-1252 as the encoding of the source code? (Choose all that apply.)",
+      "number_of_correct_answers": 2,
+      "explanation": "The encoding magic comment must appear as the first line of the file, unless a UNIX shebang line is present (in that case, the encoding line would be placed on the second line). Both coding: ... and encoding: ... may be used to set the source file's encoding, and they work identically. Setting the encoding for a source file affects only the contents of that file. If no encoding comment is present in a file, the default encoding is set to UTF-8.",
+      "answers": [
+        { "text": "# charset: Windows-1252", "correct": false, "explanation": "Charset is not a valid encoding comment keyword in Ruby." },
+        { "text": "# chars: Windows-1252", "correct": false, "explanation": "Chars is not a valid encoding comment keyword in Ruby." },
+        { "text": "# coding: Windows-1252", "correct": true, "explanation": "This is a valid encoding comment format that Ruby recognizes." },
+        { "text": "# encoding: Windows-1252", "correct": true, "explanation": "This is also a valid encoding comment format that works identically to coding:." }
+      ]
+    },
+    {
+      "id": 11,
+      "text": "Given the following:\n\n# coding: Windows-1252\n\nputs \"hello\".encoding.name\n\nWhich is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "When a coding: comment is specified at the top of a Ruby file, it sets the source encoding for that file. This affects how string literals in the file are interpreted. The String#encoding method returns an Encoding object representing the encoding of the string, and calling .name on that object gives the encoding name as a string.",
+      "answers": [
+        { "text": "ASCII-8BIT", "correct": false, "explanation": "ASCII-8BIT is a binary-safe encoding, not the source encoding specified." },
+        { "text": "UTF-8", "correct": false, "explanation": "UTF-8 is the default encoding when no coding comment is present." },
+        { "text": "Windows-1252", "correct": true, "explanation": "The coding comment sets the source encoding to Windows-1252." },
+        { "text": "A syntax error occurs", "correct": false, "explanation": "This is valid Ruby syntax that executes successfully." }
+      ]
+    },
+    {
+      "id": 12,
+      "text": "Given the following:\n\nputs \"hello\".encoding.name\n\nWhich is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "When a coding: comment is omitted, Ruby will use UTF-8 by default for its source encoding. This default was established in Ruby 1.9 to improve internationalization support. UTF-8 can represent all Unicode characters and has become the standard encoding for modern Ruby applications.",
+      "answers": [
+        { "text": "ASCII-8BIT", "correct": false, "explanation": "ASCII-8BIT is used for binary data, not the default source encoding." },
+        { "text": "UTF-8", "correct": true, "explanation": "UTF-8 is the default source encoding when no coding comment is specified." },
+        { "text": "Windows-1252", "correct": false, "explanation": "Windows-1252 would only be used if explicitly specified in a coding comment." },
+        { "text": "A syntax error occurs", "correct": false, "explanation": "This is valid Ruby syntax that executes successfully." }
+      ]
+    },
+    {
+      "id": 13,
+      "text": "Given the following:\n\ns = \"pear\"\n\nif s.empty?\n  puts \"blank\"\nelsif s.length < 5\n  puts \"short\"\nelse\n  puts \"long\"\nend\n\nWhich is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "In an if/elsif/else conditional statement, the first matching if or elsif branch will be executed. If none match, then the else branch will be run. The string 'pear' has length 4, which is less than 5, so it matches the elsif s.length < 5 condition.",
+      "answers": [
+        { "text": "blank", "correct": false, "explanation": "The string 'pear' is not empty, so the first condition fails." },
+        { "text": "short", "correct": true, "explanation": "The string 'pear' has length 4, which is less than 5." },
+        { "text": "long", "correct": false, "explanation": "The else branch only runs if no previous conditions match." },
+        { "text": "an exception is raised", "correct": false, "explanation": "This is valid Ruby code that executes without error." }
+      ]
+    },
+    {
+      "id": 14,
+      "text": "Given the following:\n\ns = \"daikon\"\n\nif s.empty?\n  puts \"blank\"\nelsif s.length < 5\n  puts \"short\"\nelse\n  puts \"long\"\nend\n\nWhich is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "When none of the if and elsif clauses of a conditional statement match, the else branch is run. The string 'daikon' has length 6, which is not less than 5, and it's not empty, so both the if and elsif conditions fail, causing the else branch to execute.",
+      "answers": [
+        { "text": "blank", "correct": false, "explanation": "The string 'daikon' is not empty." },
+        { "text": "short", "correct": false, "explanation": "The string 'daikon' has length 6, which is not less than 5." },
+        { "text": "long", "correct": true, "explanation": "When no if/elsif conditions match, the else branch executes." },
+        { "text": "An exception is raised", "correct": false, "explanation": "This is valid Ruby code that executes without error." }
+      ]
+    },
+    {
+      "id": 15,
+      "text": "Which of the following can be inserted into `__(1)__` in order for the given code to generate the output below? (Choose one.)\n\nn = 42\nif n < 0\n  puts \"a\"\n__(1)__ n > 0\n  puts \"b\"\nelse\n  puts \"c\"\nend\n\n[Output]\nb",
+      "number_of_correct_answers": 1,
+      "explanation": "Nearly every programming language has some sort of if/elsif/else structure, but they vary in the name they choose for elsif. This can be a source of confusion if you're coming to Ruby from another language. Ruby uses 'elsif' (not 'elseif', 'else if', or 'elif') for conditional branches after the initial if statement.",
+      "answers": [
+        { "text": "elseif", "correct": false, "explanation": "This is not a valid Ruby keyword; it's used in some other languages but not Ruby." },
+        { "text": "else if", "correct": false, "explanation": "This is not valid Ruby syntax; it's used in languages like JavaScript." },
+        { "text": "elif", "correct": false, "explanation": "This is not a valid Ruby keyword; it's used in Python and some shell languages." },
+        { "text": "elsif", "correct": true, "explanation": "This is the correct Ruby keyword for additional conditional branches." }
+      ]
+    },
+    {
+      "id": 16,
+      "text": "Which of the following regular expressions only match the string \"Ruby\" or \"ruby\"? (Choose two.)",
+      "number_of_correct_answers": 2,
+      "explanation": "Character classes ([...]) match any single character from within the brackets. Alternatives (...|...) are used to match any one of many possible subexpressions. The \\A anchor matches the beginning of a string, and the \\z anchor matches the end of a string. The reason that (b) is not correct is because its subexpressions are \\ARuby and ruby\\z, allowing matches for things like Ruby123.",
+      "answers": [
+        { "text": "/\\A[Rr]uby\\z/", "correct": true, "explanation": "This matches 'Ruby' or 'ruby' exactly from start to end using a character class." },
+        { "text": "/\\ARuby|ruby\\z/", "correct": false, "explanation": "This matches 'Ruby' at start OR 'ruby' at end, allowing 'Ruby123' or '123ruby'." },
+        { "text": "/\\A[Rr][u][b][y]\\z/", "correct": true, "explanation": "This explicitly matches each character with case variation on the first letter." },
+        { "text": "/\\AR|ruby\\z/", "correct": false, "explanation": "This matches 'R' at start OR 'ruby' at end, not complete words." }
+      ]
+    },
+    {
+      "id": 17,
+      "text": "Which of the following regular expressions has a match only when a string has at least one character, and consists of lowercase letters only? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "The expression /\\A[a-z][a-z]*\\z/ could be described in words as 'A string which begins with a lowercase letter, followed by zero or more additional lowercase letters and nothing else.' The * quantifier matches a subexpression zero or more times. The . quantifier matches any character except a newline. The ^ inverts a character class, causing it to match anything except the named chars.",
+      "answers": [
+        { "text": "/\\A[a-z]*\\z/", "correct": false, "explanation": "This matches zero or more lowercase letters, including empty strings." },
+        { "text": "/\\A[a-z][a-z]*\\z/", "correct": true, "explanation": "This requires at least one lowercase letter followed by zero or more lowercase letters." },
+        { "text": "/\\A[a-z][^a-z]*\\z/", "correct": false, "explanation": "This matches a lowercase letter followed by non-lowercase letters." },
+        { "text": "/\\A[a-z][a-z].\\z/", "correct": false, "explanation": "This requires exactly three characters, not one or more." }
+      ]
+    },
+    {
+      "id": 18,
+      "text": "Given the following:\n\nMSG = 42\nMSG += 5\np MSG\n\nWhat is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "Constants can be redefined, but because this is usually a bad practice, a warning is displayed. Because Ruby also uses constants for referencing module and class names, the constant redefinition warning can also help catch accidental naming collisions.",
+      "answers": [
+        { "text": "47 is displayed without warning", "correct": false, "explanation": "Ruby issues a warning when constants are redefined." },
+        { "text": "An error occurs because MSG is a constant", "correct": false, "explanation": "Constants can be redefined; it's not an error, just a warning." },
+        { "text": "42 is displayed because MSG is a constant", "correct": false, "explanation": "The constant is successfully redefined to 47." },
+        { "text": "A warning appears because MSG is a constant but 47 is displayed", "correct": true, "explanation": "Constants can be redefined with a warning, and the new value is displayed." }
+      ]
+    },
+    {
+      "id": 19,
+      "text": "Given the following:\n\nMSG = \"hello\"\nMSG.upcase!\np MSG\n\nWhat is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "No warning is shown because the constant is not being redefined; instead the object it references is being modified. By convention, objects referenced by constants are usually treated as immutable. But there are certain rare cases where that convention would not apply.",
+      "answers": [
+        { "text": "An error occurs because MSG is a constant", "correct": false, "explanation": "No error occurs; the constant reference is not being changed." },
+        { "text": "HELLO is displayed without warning", "correct": true, "explanation": "The string object is modified in place, but the constant reference remains the same." },
+        { "text": "A warning appears because MSG is a constant but HELLO is displayed", "correct": false, "explanation": "No warning appears because the constant isn't being redefined." },
+        { "text": "hello is displayed since MSG is a constant", "correct": false, "explanation": "The upcase! method modifies the string in place to uppercase." }
+      ]
+    },
+    {
+      "id": 20,
+      "text": "Which of the following statements are true? (Choose two.)",
+      "number_of_correct_answers": 2,
+      "explanation": "Some notes on Ruby variable naming rules: Global variables start with $. Class variables start with @@. Instance variables start with @. Local variables must begin with a lowercase letter or an underscore. The remaining characters in any variable type are limited to letters, numbers, and underscores.",
+      "answers": [
+        { "text": "Local variables start with a lower case letter, and are two or more characters in length", "correct": false, "explanation": "Local variables can be one character long (like x, y, i)." },
+        { "text": "Global variables start with $", "correct": true, "explanation": "Global variables are prefixed with a dollar sign ($)." },
+        { "text": "Instance variables start with *", "correct": false, "explanation": "Instance variables start with @, not *." },
+        { "text": "Class variables start with $", "correct": false, "explanation": "Class variables start with @@, not $." },
+        { "text": "Constants start with an upper case letter", "correct": true, "explanation": "Constants begin with an uppercase letter and are typically written in ALL_CAPS." }
+      ]
+    },
+    {
+      "id": 21,
+      "text": "Given the following:\n\nx = [1,2,3,4,5,6,7,8]\ny = x\nx.reject! { |e| e.even? }\np x\np y\n\nWhich is the correct output? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "In this example, both the `x` and `y` variables reference the same array object. Because `Array#reject!` modifies its receiver, this means that it modifies the single array that is referenced by both variables.",
+      "answers": [
+        { "text": "[1,3,5,7]\n[1,2,3,4,5,6,7,8]", "correct": false, "explanation": "This would be correct if reject! returned a new array, but it modifies the original." },
+        { "text": "[1,2,3,4,5,6,7,8]\n[1,2,3,4,5,6,7,8]", "correct": false, "explanation": "The reject! method does modify the original array, removing even numbers." },
+        { "text": "[1,3,5,7]\n[1,3,5,7]", "correct": true, "explanation": "Both variables reference the same array object, which is modified by reject!." },
+        { "text": "[1,3,5,7]\n[2,4,6,8]", "correct": false, "explanation": "reject! removes elements from the array, it doesn't separate them." }
+      ]
+    },
+    {
+      "id": 22,
+      "text": "Given the following:\n\na = [ 2, 4, 6, 8, 10 ]\na.shift\na.pop\na.push(12)\np a\n\nWhich is the correct output? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "The shift method removes the first element (2), pop removes the last element (10), and push adds 12 to the end. This leaves [4, 6, 8] which then becomes [4, 6, 8, 12] after push.",
+      "answers": [
+        { "text": "[2, 4, 6, 8, 10, 12]", "correct": false, "explanation": "This would be the result if only push was called, but shift and pop also modify the array." },
+        { "text": "[2, 4, 6, 8, 10]", "correct": false, "explanation": "This would be the result if no operations were performed on the array." },
+        { "text": "[4, 6, 8, 12]", "correct": true, "explanation": "shift removes 2, pop removes 10, push adds 12, resulting in [4, 6, 8, 12]." },
+        { "text": "[4, 6, 8]", "correct": false, "explanation": "This would be the result after shift and pop but before push adds 12." }
+      ]
+    },
+    {
+      "id": 23,
+      "text": "Which of the following can be inserted into `__(1)__` in order for the given code to generate the output below? (Choose one.)\n\nx = true\nx __(1)__ exit(1)\nputs(\"succeeded!\")\n\n[Output]\nsucceeded!",
+      "number_of_correct_answers": 1,
+      "explanation": "The logical || operator short-circuits, meaning if the left side is true, the right side is never evaluated. Since x is true, the exit(1) call is never executed, allowing 'succeeded!' to be printed.",
+      "answers": [
+        { "text": "|", "correct": false, "explanation": "The | operator does not short-circuit; it would evaluate both sides and execute exit(1)." },
+        { "text": "||", "correct": true, "explanation": "The || operator short-circuits; when x is true, exit(1) is never executed." },
+        { "text": "&", "correct": false, "explanation": "The & operator does not short-circuit; it would evaluate both sides and execute exit(1)." },
+        { "text": "&&", "correct": false, "explanation": "The && operator would evaluate exit(1) when x is true, causing the program to exit." }
+      ]
+    },
+    {
+      "id": 24,
+      "text": "Given the following:\n\nm = true\nm or n = true\np n\n\nWhich is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "Although the 'or' operator short-circuits and the 'n = true' expression is never executed, the 'n' local variable is still statically declared. Therefore, the variable is present but its value is nil.",
+      "answers": [
+        { "text": "true", "correct": false, "explanation": "The assignment 'n = true' is never executed due to short-circuiting." },
+        { "text": "false", "correct": false, "explanation": "The variable n is declared but never assigned a value, so it's nil, not false." },
+        { "text": "nil", "correct": true, "explanation": "The variable n is declared but never assigned due to short-circuiting, so it defaults to nil." },
+        { "text": "A syntax error occurs", "correct": false, "explanation": "This is valid Ruby syntax; the variable is declared even if never assigned." }
+      ]
+    },
+    {
+      "id": 25,
+      "text": "Which of the following can be inserted into __(1)__ in order for the given code to generate the output below? (Choose two.)\n\nx = [ 9, 7, 5, 3, 1 ]\np __(1)__\n\n[Output]\n[7, 5, 3]",
+      "number_of_correct_answers": 2,
+      "explanation": "This question illustrates two different ways of indexing a sub-array. One approach uses two integers (start index and length), while the other uses a range. Negative indexing defines positions relative to the end of the array.",
+      "answers": [
+        { "text": "x[1, 3]", "correct": true, "explanation": "This returns a subarray of length 3 starting at index 1: [7, 5, 3]." },
+        { "text": "x[1..-1]", "correct": false, "explanation": "This would return [7, 5, 3, 1], which includes the last element." },
+        { "text": "x[-3..-1]", "correct": false, "explanation": "This would return [5, 3, 1], starting from the 3rd-to-last element." },
+        { "text": "x[-4..-2]", "correct": true, "explanation": "This returns elements from the 4th-to-last to 2nd-to-last positions: [7, 5, 3]." }
+      ]
+    },
+    {
+      "id": 26,
+      "text": "Which of the following can be inserted into __(1)__ in order for the given code to generate the output below? (Choose one.)\n\nary = [ \"apple\", \"banana\", \"carrot\" ]\np ary.__(1__)(\",\")\n\n[Output]\n\"apple,banana,carrot\"",
+      "number_of_correct_answers": 1,
+      "explanation": "Array#join returns a string that is created by converting each element in an array to a string and then combining them together with the specified separator.",
+      "answers": [
+        { "text": "concat", "correct": false, "explanation": "concat is used for combining arrays, not creating strings with separators." },
+        { "text": "map", "correct": false, "explanation": "map transforms elements but doesn't join them into a single string." },
+        { "text": "select", "correct": false, "explanation": "select filters elements based on a condition, it doesn't join them." },
+        { "text": "join", "correct": true, "explanation": "join combines array elements into a single string using the specified separator." }
+      ]
+    },
+    {
+      "id": 27,
+      "text": "Given the following:\n\nputs \"42A7\".to_i\n\nWhat is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "String#to_i attempts to parse an integer from a string starting from its first character, and continuing until the end of a valid number in a particular base. It stops at the first non-digit character.",
+      "answers": [
+        { "text": "42", "correct": true, "explanation": "to_i parses digits until it encounters 'A', which is not a valid digit in base 10." },
+        { "text": "42A7", "correct": false, "explanation": "to_i returns an integer, not a string, and stops at non-digit characters." },
+        { "text": "17063", "correct": false, "explanation": "This would be the result if parsing as hexadecimal (base 16), but to_i defaults to base 10." },
+        { "text": "An error occurs at run-time", "correct": false, "explanation": "to_i gracefully handles invalid characters by stopping parsing, not raising an error." }
+      ]
+    },
+    {
+      "id": 28,
+      "text": "Which of the following methods will NOT show you if the element 'c' exists in the hash key or not? (Choose one.)\n\nh = {\"a\"=>2, \"b\"=>4, \"c\"=>6, \"d\"=>8, \"e\"=>10}",
+      "number_of_correct_answers": 1,
+      "explanation": "has_key?, include?, key?, and member? are all aliases for a single method which returns true if the given key is present in the hash. The contain? method is not defined by Hash.",
+      "answers": [
+        { "text": "p h.has_key?('c')", "correct": false, "explanation": "has_key? is a valid method for checking if a key exists in a hash." },
+        { "text": "p h.contain?('c')", "correct": true, "explanation": "contain? is not a method defined for Hash objects in Ruby." },
+        { "text": "p h.include?('c')", "correct": false, "explanation": "include? is a valid method for checking if a key exists in a hash." },
+        { "text": "p h.key?('c')", "correct": false, "explanation": "key? is a valid method for checking if a key exists in a hash." },
+        { "text": "p h.member?('c')", "correct": false, "explanation": "member? is a valid method for checking if a key exists in a hash." }
+      ]
+    },
+    {
+      "id": 29,
+      "text": "Which of the following can be inserted into `__(1)__` in order for the given code to generate the output below? (Choose two.)\n\na = [120, 40, 20, 80, 160, 60, 180]\na.__(1)__\np a\n\n[Output]\n[120,80,160,180]",
+      "number_of_correct_answers": 2,
+      "explanation": "Both reject! and delete_if modify the original array by removing elements that match the condition. The ! indicates these are destructive methods. reject and delete_if! (with extra !) are not valid - reject returns a new array, and delete_if! doesn't exist as delete_if is already destructive.",
+      "answers": [
+        { "text": "reject! {|i| i < 80}", "correct": true, "explanation": "reject! modifies the original array, removing elements where the block returns true." },
+        { "text": "slice {|i| i < 80 }", "correct": false, "explanation": "slice doesn't accept a block; it's used for indexing by position." },
+        { "text": "slice! {|i| i < 80}", "correct": false, "explanation": "slice! doesn't accept a block; it's used for removing elements by index." },
+        { "text": "delete_if! {|i| i < 80}", "correct": false, "explanation": "delete_if! is not a valid method; delete_if is already destructive." },
+        { "text": "delete_if {|i| i < 80}", "correct": true, "explanation": "delete_if modifies the original array, removing elements where the block returns true." },
+        { "text": "reject {|i| i < 80}", "correct": false, "explanation": "reject returns a new array; it doesn't modify the original." }
+      ]
+    },
+    {
+      "id": 30,
+      "text": "Which of the following can be inserted into `__(1)__` in order for the given code to generate the output below? (Choose one.)\n\np [\"apple\", \"banana\"] __(1)__ [\"banana\", \"carrot\"]\n\n[Output]\n[\"apple\", \"banana\", \"carrot\"]",
+      "number_of_correct_answers": 1,
+      "explanation": "The | operator is equivalent to a set union. It returns a new array that is built by joining two arrays together, eliminating any duplicates while preserving order.",
+      "answers": [
+        { "text": ".concat", "correct": false, "explanation": "concat is a method, not an operator, and would be called as .concat()" },
+        { "text": "&", "correct": false, "explanation": "The & operator performs set intersection, not union." },
+        { "text": "|", "correct": true, "explanation": "The | operator performs set union, combining arrays and removing duplicates." },
+        { "text": "||", "correct": false, "explanation": "The || operator is for logical OR, not array operations." }
+      ]
+    },
+    {
+      "id": 31,
+      "text": "Which of the following can be inserted into `__(1)__` in order for the given code to generate the output below? (Choose one.)\n\np [\"apple\", \"banana\"] __(1)__ [\"banana\", \"carrot\"]\n\n[Output]\n[\"banana\"]",
+      "number_of_correct_answers": 1,
+      "explanation": "The & operator is equivalent to a set intersection. It returns a new array that is made up of elements found in both arrays it operates on, while preserving order and eliminating duplicates.",
+      "answers": [
+        { "text": "|", "correct": false, "explanation": "The | operator performs set union, which would give all unique elements from both arrays." },
+        { "text": "||", "correct": false, "explanation": "The || operator is for logical OR, not array operations." },
+        { "text": "&&", "correct": false, "explanation": "The && operator is for logical AND, not array operations." },
+        { "text": "&", "correct": true, "explanation": "The & operator performs set intersection, returning elements common to both arrays." },
+        { "text": ".concat", "correct": false, "explanation": "concat combines all elements from both arrays, not just common ones." }
+      ]
+    },
+    {
+      "id": 32,
+      "text": "Given the following:\n\nclass SomeError < StandardError; end\nclass SomeOtherError < SomeError; end\n\ndef meth1\n  raise SomeOtherError.new(\"error\")\nend\n\nbegin\n  meth1\nrescue SomeError\n  print \"SomeError\"\nrescue SomeOtherError\n  print \"SomeOtherError\"\nend\n\nWhat is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "In a begin/rescue/end block, the first matched rescue statement will be executed. Because SomeOtherError is a subclass of SomeError, it matches the rescue SomeError statement, and so that branch is what gets run.",
+      "answers": [
+        { "text": "A syntax error", "correct": false, "explanation": "This is valid Ruby syntax for exception handling." },
+        { "text": "SomeError", "correct": true, "explanation": "SomeOtherError is a subclass of SomeError, so it matches the first rescue clause." },
+        { "text": "SomeErrorSomeOtherError", "correct": false, "explanation": "Only one rescue clause is executed, not both." },
+        { "text": "SomeOtherError", "correct": false, "explanation": "This would only be executed if the more specific SomeError rescue wasn't present first." }
+      ]
+    },
+    {
+      "id": 33,
+      "text": "Given the following:\n\nbegin\n  ans = 100/0\n  puts ans\nrescue ZeroDivisionError\n  puts \"Error: ZeroDivisionError\"\n  exit 1\nensure\n  puts \"DONE!\"\nend\n\nWhich is the correct output? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "The ensure clause is always executed, even when an exception is raised and the program exits. It's useful for cleanup operations that must happen regardless of whether an error occurred.",
+      "answers": [
+        { "text": "0\nDONE!", "correct": false, "explanation": "Division by zero raises an exception; the calculation doesn't complete." },
+        { "text": "Error: ZeroDivisionError", "correct": false, "explanation": "The ensure clause will also execute before the program exits." },
+        { "text": "Error: ZeroDivisionError\nDONE!", "correct": true, "explanation": "The rescue handles the error, but ensure runs before exit completes." },
+        { "text": "Error: ZeroDivisionError\n0", "correct": false, "explanation": "The division never completes due to the exception." }
+      ]
+    },
+    {
+      "id": 34,
+      "text": "Which of the following statements appropriately applies to class in Ruby? (Choose one.)\n\nFor a class which does not explicitly specify a superclass:",
+      "number_of_correct_answers": 1,
+      "explanation": "By default, all classes inherit from the Object class, whether or not they are explicit subclasses of some other class. This provides Ruby objects with basic functionality like equality testing, object inspection, and other core methods.",
+      "answers": [
+        { "text": "an UndefinedParentClassError exception is raised", "correct": false, "explanation": "Ruby doesn't raise an error; it has a default superclass." },
+        { "text": "a syntax error occurs", "correct": false, "explanation": "This is valid Ruby syntax with a default superclass." },
+        { "text": "the Module class becomes the superclass", "correct": false, "explanation": "Modules are for mixins, not as default superclasses." },
+        { "text": "the class is created without a superclass", "correct": false, "explanation": "All Ruby classes have a superclass, defaulting to Object." },
+        { "text": "the Object class becomes the superclass", "correct": true, "explanation": "Object is the default superclass for all classes in Ruby." }
+      ]
+    },
+    {
+      "id": 35,
+      "text": "Given the following:\n\nclass Object\n  def moo\n    puts \"MOO!\"\n  end\nend\n\n\"Cow\".moo\n\nWhat is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "Class definitions can be re-opened and updated at any time, including Ruby core classes like Object. Because all Ruby core objects (except BasicObject) inherit from the Object class, adding new methods to Object will make them available on all objects.",
+      "answers": [
+        { "text": "No output", "correct": false, "explanation": "The moo method will be called and will output text." },
+        { "text": "An error occurs at run-time", "correct": false, "explanation": "Ruby allows reopening classes and adding methods at runtime." },
+        { "text": "MOO!", "correct": true, "explanation": "The moo method is added to Object, making it available on all objects including strings." },
+        { "text": "nil", "correct": false, "explanation": "The method puts 'MOO!' and returns nil, but the output is still displayed." }
+      ]
+    },
+    {
+      "id": 36,
+      "text": "Which of the following can be inserted into `__(1)__` in order for the given code to generate the output below? (Choose one.)\n\nclass Shouter\n  def __(1)__(message)\n    @message = message\n  end\n\n  def greet\n    puts @message.upcase\n  end\nend\n\ng = Shouter.new(\"Hello, world!\")\ng.greet\n\n[Output]\nHELLO, WORLD!",
+      "number_of_correct_answers": 1,
+      "explanation": "Whenever the new method is called on a class, a new instance of that class is allocated and then the initialize method is called on that instance. This allows some setup code to be run as soon as the object is instantiated.",
+      "answers": [
+        { "text": "Shouter", "correct": false, "explanation": "Shouter is the class name, not a method name." },
+        { "text": "new", "correct": false, "explanation": "new is the class method called to create instances, not the instance initializer." },
+        { "text": "initialize", "correct": true, "explanation": "initialize is the constructor method called automatically when new is invoked." },
+        { "text": "__init__", "correct": false, "explanation": "__init__ is Python's constructor syntax, not Ruby's." }
+      ]
+    },
+    {
+      "id": 37,
+      "text": "Which of the following can be inserted into `__(1)__` in order for the given code to generate the output below? (Choose one.)\n\nclass Shouter\n  def initialize(message)\n    @message = message\n  end\n\n  def greet\n    puts @message.upcase\n  end\nend\n\ng = __(1)(\"Hello, world!\")\ng.greet\n\n[Output]\nHELLO, WORLD!",
+      "number_of_correct_answers": 1,
+      "explanation": "The new method (defined by Class) is used to create new object instances. It allocates memory for the object and calls the initialize method with any provided arguments.",
+      "answers": [
+        { "text": "Shouter", "correct": false, "explanation": "Shouter refers to the class itself, not a method to create instances." },
+        { "text": "#Shouter", "correct": false, "explanation": "#Shouter is not valid Ruby syntax for object creation." },
+        { "text": "new Shouter", "correct": false, "explanation": "This would be the syntax in some other languages, but not Ruby." },
+        { "text": "Shouter.new", "correct": true, "explanation": "This is the correct Ruby syntax for creating a new instance of a class." }
+      ]
+    },
+    {
+      "id": 38,
+      "text": "Given the following:\n\nclass Foo\n  attr_reader :var\n  def initialize\n    @var = \"apple\"\n  end\nend\n\nclass Bar < Foo\n  def initialize\n    @var = \"banana\"\n    super\n  end\nend\n\nbar = Bar.new\nputs bar.var\n\nWhat is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "The super keyword invokes a method with the same name higher up the ancestry chain. In this case, Bar#initialize sets @var = 'banana' but then calls super, which runs Foo#initialize and sets @var = 'apple', overwriting the previous value.",
+      "answers": [
+        { "text": "apple", "correct": true, "explanation": "super calls Foo#initialize which overwrites @var to 'apple' after Bar sets it to 'banana'." },
+        { "text": "banana", "correct": false, "explanation": "Although Bar sets @var to 'banana', super calls Foo#initialize which overwrites it." },
+        { "text": "No output", "correct": false, "explanation": "The code successfully creates an object and outputs its var value." },
+        { "text": "An error occurs at run-time", "correct": false, "explanation": "This is valid Ruby inheritance and method overriding." }
+      ]
+    },
+    {
+      "id": 39,
+      "text": "Given the following:\n\nary = [4,2,8,4,2,8,4,2,8]\nary.delete(8)\np ary\n\nWhich is the correct output? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "Array#delete removes all elements from an array that are equal to the specified value. It's a destructive method that modifies the original array in place.",
+      "answers": [
+        { "text": "[4, 2, 8, 4, 2, 8, 4, 2]", "correct": false, "explanation": "This would leave some 8s, but delete removes ALL occurrences." },
+        { "text": "[4, 2, 8, 4, 2, 8, 4, 2, 8]", "correct": false, "explanation": "This would be the result if no deletion occurred." },
+        { "text": "[4, 2, 4, 2, 4, 2]", "correct": true, "explanation": "delete(8) removes all instances of 8 from the array." },
+        { "text": "[8]", "correct": false, "explanation": "delete removes the specified value, it doesn't keep only that value." }
+      ]
+    },
+    {
+      "id": 40,
+      "text": "Which of the following can be inserted into `__(1)__` in order for the given code to generate the output below? (Choose one.)\n\nr = \"a\"..\"e\"\np r.__(1)__\n\n[Output]\n[\"a\", \"b\", \"c\", \"d\", \"e\"]",
+      "number_of_correct_answers": 1,
+      "explanation": "The to_a method uses the common naming convention for converting an object into an array, and is found throughout Ruby's collection classes. For ranges, it expands the range into an array containing all the elements.",
+      "answers": [
+        { "text": "array", "correct": false, "explanation": "array is not a standard Ruby method for this conversion." },
+        { "text": "to_ary", "correct": false, "explanation": "to_ary is for implicit conversions, not the standard to_a method." },
+        { "text": "to_a", "correct": true, "explanation": "to_a converts the range to an array containing all elements in the range." },
+        { "text": "to_array", "correct": false, "explanation": "to_array is not a standard Ruby method; the convention is to_a." }
+      ]
+    },
+    {
+      "id": 41,
+      "text": "Given the following:\n\np [0,1,2,3,4,5].find {|x| x < 3}\n\nWhich is the correct output? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "The #find method is defined by the Enumerable module. It returns the first element of the collection for which the block's result is not false or nil. It stops searching once it finds a match.",
+      "answers": [
+        { "text": "[0, 1, 2]", "correct": false, "explanation": "find returns the first matching element, not all matching elements." },
+        { "text": "0", "correct": true, "explanation": "find returns the first element (0) that satisfies the condition x < 3." },
+        { "text": "[0, 1, 2, 3]", "correct": false, "explanation": "find returns a single element, not an array of elements." },
+        { "text": "true", "correct": false, "explanation": "find returns the matching element, not a boolean value." }
+      ]
+    },
+    {
+      "id": 42,
+      "text": "Which of the following can be inserted into `__(1)__` in order for the given code to generate the output below? (Choose two.)\n\np [1,16,8,4,2].__(1)__\n\n[Output]\n[16, 8, 4, 2, 1]",
+      "number_of_correct_answers": 2,
+      "explanation": "The sort_by method maps elements to values and sorts based on those values. Using -x creates a reverse sort order. The sort.reverse approach first sorts in ascending order, then reverses the result.",
+      "answers": [
+        { "text": "sort_by { |x| -x }", "correct": true, "explanation": "sort_by with negative values creates descending order based on the original values." },
+        { "text": "sort_reverse", "correct": false, "explanation": "sort_reverse is not a standard Ruby array method." },
+        { "text": "sort.reverse", "correct": true, "explanation": "This sorts ascending then reverses to get descending order." },
+        { "text": "reverse.sort", "correct": false, "explanation": "This would reverse first, then sort ascending, giving [1, 2, 4, 8, 16]." }
+      ]
+    },
+    {
+      "id": 43,
+      "text": "Which of the following can be inserted into __(1)__ in order for the given code to sort an array in descending order? (Choose one.)\n\nary = [2,4,8,1,16]\np ary.__(1)__\n\n[Output]\n[16, 8, 4, 2, 1]",
+      "number_of_correct_answers": 1,
+      "explanation": "When called with a block, sort expects the block to return negative, zero, or positive to indicate ordering. Using -i <=> -j effectively reverses the comparison, creating descending order.",
+      "answers": [
+        { "text": "sort { |i,j| -i <= -j }", "correct": false, "explanation": "The comparison operator should be <=>, not <=, for proper sorting." },
+        { "text": "sort { |i,j| -i <=> -j }", "correct": true, "explanation": "This reverses the comparison using the spaceship operator, creating descending order." },
+        { "text": "sort { |i,j| i >= j }", "correct": false, "explanation": "The comparison should use <=>, not >=, for proper sorting behavior." },
+        { "text": "sort{ |i,j| i <=> j }", "correct": false, "explanation": "This would sort in ascending order, not descending." }
+      ]
+    },
+    {
+      "id": 44,
+      "text": "Given the following:\n\nfile = File.new(\"test\")\nfile.seek(5)\nprint file.gets\n\n[Contents of file test]\nhellorubyworld\n\nWhich is the correct output? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "The seek method moves to a specific byte offset in an I/O stream. Offsets are zero-based, so seek(5) sets the position to just after the fifth byte. The gets method reads from the current position to the end of a line.",
+      "answers": [
+        { "text": "hello", "correct": false, "explanation": "This would be the result if we read from the beginning or used seek(0)." },
+        { "text": "rubyworld", "correct": true, "explanation": "After seeking to position 5 (after 'hello'), gets reads the rest of the line." },
+        { "text": "hellor", "correct": false, "explanation": "This would require reading only 6 characters from the beginning." },
+        { "text": "rubyw", "correct": false, "explanation": "This would be the result if we read only 5 characters from position 5." },
+        { "text": "orubyworld", "correct": false, "explanation": "This would be the result if we used seek(4) instead of seek(5)." }
+      ]
+    },
+    {
+      "id": 45,
+      "text": "The code below was used to open a file omitting the second argument of the open method. In this case, which of the following is implicitly specified? (Choose one.)\n\nfile = open(\"sample.txt\")",
+      "number_of_correct_answers": 1,
+      "explanation": "The 'r' open mode means 'read only, starting from the beginning of the file.' This is both the safest default option and the most common use case for file operations.",
+      "answers": [
+        { "text": "r", "correct": true, "explanation": "'r' is the default mode for read-only access from the beginning of the file." },
+        { "text": "r+", "correct": false, "explanation": "'r+' allows both reading and writing, not just reading." },
+        { "text": "a", "correct": false, "explanation": "'a' is for appending to the end of a file, not reading from the beginning." },
+        { "text": "a+", "correct": false, "explanation": "'a+' allows reading and appending, not the default behavior." },
+        { "text": "w", "correct": false, "explanation": "'w' would truncate the file and allow writing, not reading." },
+        { "text": "w+", "correct": false, "explanation": "'w+' allows both reading and writing but truncates the file first." }
+      ]
+    },
+    {
+      "id": 46,
+      "text": "Which of the following can be inserted into `__(1)__` in order for the given code to copy the content of file \"test_one.txt\" to file \"test_two.txt\"? In the case that the \"test_two.txt\" file already exist, this code should set first the file size to zero and then overwrites its content from the beginning. (Choose two.)\n\nopen(\"test_one.txt\") {|source|\n  open(\"test_two.txt\", \"__(1)__\") {|dest|\n    dest.write(source.read)\n  }\n}",
+      "number_of_correct_answers": 2,
+      "explanation": "Both 'w' and 'w+' modes truncate existing files to zero length before writing. 'w' is write-only, while 'w+' allows both reading and writing. Both satisfy the requirement of overwriting from the beginning.",
+      "answers": [
+        { "text": "r+", "correct": false, "explanation": "'r+' doesn't truncate the file; it writes from the current position." },
+        { "text": "a", "correct": false, "explanation": "'a' appends to the end of the file rather than truncating and overwriting." },
+        { "text": "a+", "correct": false, "explanation": "'a+' appends rather than truncating the file first." },
+        { "text": "w", "correct": true, "explanation": "'w' truncates existing files and allows writing from the beginning." },
+        { "text": "w+", "correct": true, "explanation": "'w+' truncates existing files and allows both reading and writing." }
+      ]
+    },
+    {
+      "id": 47,
+      "text": "Which class methods do NOT belong to Dir class? (Choose two.)",
+      "number_of_correct_answers": 2,
+      "explanation": "Dir.rename is typically handled by FileUtils.mv from the fileutils standard library, not the Dir class. Dir.basename is actually a File method, used for extracting the filename from a path string.",
+      "answers": [
+        { "text": "Dir.pwd", "correct": false, "explanation": "pwd is a valid Dir class method for getting the current working directory." },
+        { "text": "Dir.rename", "correct": true, "explanation": "rename is not a Dir class method; use FileUtils.mv instead." },
+        { "text": "Dir.basename", "correct": true, "explanation": "basename is a File method, not a Dir method." },
+        { "text": "Dir.chdir", "correct": false, "explanation": "chdir is a valid Dir class method for changing directories." },
+        { "text": "Dir.delete", "correct": false, "explanation": "delete is a valid Dir class method for removing directories." }
+      ]
+    },
+    {
+      "id": 48,
+      "text": "Given the following:\n\np \"hello ruby world\"[6,4]\n\nWhat is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "Similar to the syntax for indexing subarrays, it is possible to index a substring by providing a starting position and length. String indexing starts at 0, so position 6 is the 'r' in 'ruby', and taking 4 characters gives 'ruby'.",
+      "answers": [
+        { "text": "\"hello \"", "correct": false, "explanation": "This would be the result of [0,6], not [6,4]." },
+        { "text": "\"ruby\"", "correct": true, "explanation": "Starting at index 6 ('r') and taking 4 characters gives 'ruby'." },
+        { "text": "\" world\"", "correct": false, "explanation": "This would be the result of a different index range." },
+        { "text": "An error occurs at run-time", "correct": false, "explanation": "This is valid Ruby string indexing syntax." }
+      ]
+    },
+    {
+      "id": 49,
+      "text": "Given the following:\n\nstr = \"bat\"\nstr[1,1] = \"o\"\np str\n\nWhich is the correct output? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "String assignment with [start, length] = replacement allows replacing a substring. Here, it replaces the character at position 1 ('a') with 'o', changing 'bat' to 'bot'. The replacement string doesn't need to be the same length as the original.",
+      "answers": [
+        { "text": "\"boo\"", "correct": false, "explanation": "This would require replacing characters starting at position 0, not position 1." },
+        { "text": "\"bot\"", "correct": true, "explanation": "Replacing the 'a' at position 1 with 'o' changes 'bat' to 'bot'." },
+        { "text": "\"oat\"", "correct": false, "explanation": "This would require replacing characters starting at position 0." },
+        { "text": "\"o\"", "correct": false, "explanation": "This replaces just one character, not the entire string." }
+      ]
+    },
+    {
+      "id": 50,
+      "text": "Given the following:\n\nputs 5 * \"hi\"\n\nWhat is the correct result? (Choose one.)",
+      "number_of_correct_answers": 1,
+      "explanation": "Ruby's numeric objects define a method called coerce which attempts to convert objects into the same type for arithmetic operations. This method is not implemented by the String class, so a TypeError is raised. If the order was reversed ('hi' * 5), it would work because String defines its own * operator.",
+      "answers": [
+        { "text": "\"hihihihihi\"", "correct": false, "explanation": "This would be the result if the order was reversed: 'hi' * 5." },
+        { "text": "An error occurs at run-time", "correct": true, "explanation": "The String class doesn't implement coerce for numeric multiplication, causing a TypeError." },
+        { "text": "\"5hi\"", "correct": false, "explanation": "Ruby doesn't automatically convert numbers to strings in multiplication." },
+        { "text": "\"5*hi\"", "correct": false, "explanation": "This would be string concatenation, not multiplication." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Attempts - Ruby Certification Quiz</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <header class="bg-gradient-to-r from-red-600 to-red-800 text-white py-8 px-4 shadow-lg">
+        <div class="container mx-auto max-w-4xl">
+            <h1 class="text-3xl font-bold mb-2">Quiz Attempts</h1>
+            <p class="text-red-100">View your quiz attempt history and performance</p>
+        </div>
+    </header>
+
+    <main id="attempts-app" class="container mx-auto max-w-4xl p-4 pb-24">
+        <!-- Back to home button -->
+        <div class="mb-6">
+            <a href="index.html" class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 inline-block">
+                ← Back to Quizzes
+            </a>
+        </div>
+
+        <!-- Loading state -->
+        <div data-bind="if: loading">
+            <div class="bg-white rounded-lg shadow-md p-8 text-center">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-red-600 mb-4"></div>
+                <p class="text-lg text-gray-700">Loading attempts...</p>
+            </div>
+        </div>
+
+        <!-- No attempts found -->
+        <div data-bind="if: !loading() && allAttempts().length === 0">
+            <div class="bg-white rounded-lg shadow-md p-8 text-center">
+                <div class="text-gray-500 mb-4">No quiz attempts found yet.</div>
+                <a href="index.html" class="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 inline-block">
+                    Take Your First Quiz
+                </a>
+            </div>
+        </div>
+
+        <!-- Attempts list -->
+        <div data-bind="if: !loading() && allAttempts().length > 0">
+            <!-- Summary statistics -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="stat-card bg-white rounded-xl p-6 shadow-md text-center border border-gray-100">
+                    <div class="text-4xl font-bold text-red-600 mb-2" data-bind="text: allAttempts().length"></div>
+                    <div class="text-sm text-gray-500 font-medium">Total Attempts</div>
+                    <div class="mt-3">
+                        <svg class="w-6 h-6 mx-auto text-red-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="stat-card bg-white rounded-xl p-6 shadow-md text-center border border-gray-100">
+                    <div class="text-4xl font-bold text-green-600 mb-2" data-bind="text: passedAttempts().length"></div>
+                    <div class="text-sm text-gray-500 font-medium">Passed</div>
+                    <div class="mt-3">
+                        <svg class="w-6 h-6 mx-auto text-green-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="stat-card bg-white rounded-xl p-6 shadow-md text-center border border-gray-100">
+                    <div class="text-4xl font-bold text-blue-600 mb-2" data-bind="text: averageScore() + '%'"></div>
+                    <div class="text-sm text-gray-500 font-medium">Average Score</div>
+                    <div class="mt-3">
+                        <svg class="w-6 h-6 mx-auto text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attempts grouped by quiz -->
+            <div data-bind="foreach: attemptsByQuiz">
+                <div class="bg-white rounded-xl shadow-md p-6 mb-6 border border-gray-100">
+                    <div class="flex items-start justify-between mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2" data-bind="text: quizTitle"></h3>
+                            <p class="text-sm text-gray-500" data-bind="text: quizDescription"></p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full font-medium" data-bind="text: attempts.length + ' attempts'"></span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- ko foreach: attempts -->
+                            <div class="attempt-card border border-gray-200 rounded-lg p-4 hover:shadow-lg transition-all duration-200 cursor-pointer"
+                                 data-bind="click: function() { window.location.href = 'quiz.html?attemptId=' + attemptId; }, css: {
+                                     'border-green-400 bg-green-50': scorePercentage >= 75,
+                                     'border-red-200 bg-red-50': scorePercentage < 75
+                                 }">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-sm font-bold text-gray-800 bg-gray-100 px-2 py-1 rounded" data-bind="text: '#' + ($index() + 1)"></span>
+                                    <span data-bind="css: {
+                                        'text-green-700 bg-green-100': scorePercentage >= 75,
+                                        'text-red-700 bg-red-100': scorePercentage < 75
+                                    }" class="text-sm font-bold px-2 py-1 rounded">
+                                        <span data-bind="text: scorePercentage + '%'"></span>
+                                    </span>
+                                </div>
+
+                                <div class="space-y-2 mb-3">
+                                    <div class="flex justify-between text-xs">
+                                        <span class="text-gray-500">Score:</span>
+                                        <span class="font-medium text-gray-800" data-bind="text: score + '/' + totalQuestions"></span>
+                                    </div>
+                                    <div class="flex justify-between text-xs">
+                                        <span class="text-gray-500">Date:</span>
+                                        <span class="font-medium text-gray-800" data-bind="text: new Date(date).toLocaleDateString()"></span>
+                                    </div>
+                                    <div class="flex justify-between text-xs">
+                                        <span class="text-gray-500">Time:</span>
+                                        <span class="font-medium text-gray-800" data-bind="text: timeUsed"></span>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-between items-center">
+                                    <span data-bind="css: {
+                                        'bg-green-500 text-white': scorePercentage >= 75,
+                                        'bg-red-500 text-white': scorePercentage < 75
+                                    }" class="text-xs font-medium px-2 py-1 rounded-full">
+                                        <span data-bind="text: scorePercentage >= 75 ? '✓ Passed' : '✗ Failed'"></span>
+                                    </span>
+                                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        <!-- /ko -->
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-gray-100">
+                        <a data-bind="attr: { href: 'quiz.html?quizId=' + quizId }"
+                           class="inline-flex items-center bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-medium py-2 px-6 rounded-lg transition-all duration-200 transform hover:scale-105">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                            Take New Attempt
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-6 px-4 mt-12">
+        <div class="container mx-auto max-w-4xl text-center">
+            <p class="text-gray-300">
+                Created with 💻 Knockout.js + Tailwind CSS |
+                <span class="text-red-400">Questions from Ruby Association Certified Ruby Programmer Silver sample exam</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.0/knockout-min.js"></script>
+    <script>
+        function AttemptsViewModel() {
+            var self = this;
+
+            self.loading = ko.observable(true);
+            self.allAttempts = ko.observableArray([]);
+            self.quizzes = ko.observableArray([]);
+
+            self.passedAttempts = ko.computed(function() {
+                return self.allAttempts().filter(function(attempt) {
+                    return attempt.scorePercentage >= 75;
+                });
+            });
+
+            self.averageScore = ko.computed(function() {
+                if (self.allAttempts().length === 0) return 0;
+                var total = self.allAttempts().reduce(function(sum, attempt) {
+                    return sum + attempt.scorePercentage;
+                }, 0);
+                return Math.round(total / self.allAttempts().length);
+            });
+
+            self.attemptsByQuiz = ko.computed(function() {
+                var quizMap = {};
+
+                self.allAttempts().forEach(function(attempt) {
+                    if (!quizMap[attempt.quizId]) {
+                        quizMap[attempt.quizId] = {
+                            quizId: attempt.quizId,
+                            quizTitle: attempt.quizTitle,
+                            quizDescription: attempt.quizDescription,
+                            attempts: []
+                        };
+                    }
+                    quizMap[attempt.quizId].attempts.push(attempt);
+                });
+
+                return Object.values(quizMap);
+            });
+
+            self.loadAttempts = function() {
+                var attempts = JSON.parse(localStorage.getItem('quizAttempts') || '[]');
+                self.allAttempts(attempts);
+
+                // Load quizzes for quiz info
+                fetch('quizes.json')
+                    .then(function(response) {
+                        if (!response.ok) throw new Error('Failed to load quizzes');
+                        return response.json();
+                    })
+                    .then(function(quizzes) {
+                        self.quizzes(quizzes);
+
+                        // Enhance attempts with quiz info
+                        var enhancedAttempts = attempts.map(function(attempt) {
+                            var quiz = quizzes.find(function(q) { return q.id === attempt.quizId; });
+                            return {
+                                ...attempt,
+                                quizTitle: quiz ? quiz.title : 'Unknown Quiz',
+                                quizDescription: quiz ? quiz.description : ''
+                            };
+                        });
+
+                        self.allAttempts(enhancedAttempts);
+                        self.loading(false);
+                    })
+                    .catch(function(error) {
+                        console.error('Error loading quizzes:', error);
+                        self.loading(false);
+                    });
+            };
+
+            // Initialize
+            self.loadAttempts();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            ko.applyBindings(new AttemptsViewModel(), document.getElementById('attempts-app'));
+        });
+    </script>
+</body>
+</html>

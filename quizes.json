@@ -1,0 +1,10 @@
+[
+  {
+    "id": "ruby3_silver",
+    "title": "Ruby 3 Silver Certification",
+    "description": "Ruby Association Certified Ruby Examination Silver Level",
+    "file": "ruby3_silver.json",
+    "timeLimit": 90,
+    "passingScore": 75
+  }
+]
